@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="es" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Solicitud de colaboración para repartidores en Bilbao y alrededores. / طلب تعاون لمندوبي التوصيل في بلباو وضواحيها." />
+<link rel="icon" href="data:," />
+<title>Repartidores Bilbao</title>
+<style>
+/* Solicitud de colaboración – Repartidores (Bilbao)
+   Paleta: amarillo / negro / blanco · Mobile-first · RTL-ready */
+:root{
+  --yellow:#FFC244; --yellow-strong:#FFB800; --yellow-soft:#FFF4D6;
+  --black:#1A1A1A; --ink:#2B2B2B; --muted:#6B6B6B; --line:#E6E6E6;
+  --white:#FFFFFF; --bg:#FAFAF7; --error:#D93025; --error-soft:#FDECEA;
+  --radius:14px; --radius-sm:10px; --shadow:0 10px 30px rgba(26,26,26,.08);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);font-size:16px;line-height:1.5;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+[hidden]{display:none!important}
+.skip-link{position:absolute;inset-inline-start:12px;top:-60px;background:var(--black);color:var(--white);padding:10px 14px;border-radius:var(--radius-sm);z-index:100;text-decoration:none}
+.skip-link:focus{top:12px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--yellow);padding-top:env(safe-area-inset-top);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.topbar__inner{max-width:720px;margin:0 auto;padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand__icon{width:36px;height:36px;flex:none}
+.brand__name{font-weight:800;font-size:1.05rem;color:var(--black);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lang-switch{display:inline-flex;background:var(--black);border-radius:999px;padding:3px;flex:none}
+.lang-switch__btn{appearance:none;border:0;background:transparent;color:var(--white);font:inherit;font-size:.9rem;font-weight:700;padding:8px 14px;min-height:38px;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lang-switch__btn[aria-pressed="true"]{background:var(--yellow);color:var(--black)}
+.lang-switch__btn:focus-visible{outline:3px solid var(--white);outline-offset:1px}
+.page{flex:1;width:100%;max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 32px max(16px,env(safe-area-inset-left))}
+.hero{background:var(--black);color:var(--white);border-radius:0 0 24px 24px;margin:0 calc(-1 * max(16px,env(safe-area-inset-left))) 20px;padding:28px 20px 30px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:var(--yellow);opacity:.14;inset-inline-end:-70px;top:-80px;pointer-events:none}
+.hero__badge{display:inline-block;background:var(--yellow);color:var(--black);font-weight:700;font-size:.8rem;padding:5px 12px;border-radius:999px;margin-bottom:14px;position:relative;z-index:1}
+.hero__title{font-size:clamp(1.6rem,6.4vw,2.3rem);line-height:1.15;margin:0 0 12px;font-weight:800;letter-spacing:-.02em;position:relative;z-index:1}
+.hero__lead{margin:0 0 18px;color:#E8E8E8;font-size:1rem;position:relative;z-index:1}
+.hero__features{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
+.hero__features li{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;font-weight:600;padding:6px 12px;border:1px solid rgba(255,194,68,.5);border-radius:999px;color:var(--yellow)}
+.hero__features li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--yellow)}
+.card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 18px;border-top:5px solid var(--yellow)}
+.card__title{margin:0 0 4px;font-size:1.35rem;color:var(--black)}
+.card__note{margin:0 0 8px;color:var(--muted);font-size:.92rem}
+.group{border:0;margin:0;padding:18px 0 4px;border-bottom:1px solid var(--line)}
+.group:last-of-type{border-bottom:0}
+.group__title{padding:0;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:12px}
+html[lang="ar"] .group__title{letter-spacing:0;text-transform:none;font-size:.9rem}
+.field{margin-bottom:16px}
+.field>label,.label{display:block;font-weight:700;color:var(--black);margin:0 0 6px;font-size:.97rem}
+.req{color:var(--error);font-weight:700}
+.hint{margin:6px 0 0;font-size:.85rem;color:var(--muted)}
+.label+.hint{margin:-2px 0 10px}
+input[type="text"],input[type="tel"],input[type="number"],select{width:100%;font:inherit;font-size:16px;color:var(--black);background:var(--white);border:2px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;min-height:50px;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
+input::placeholder{color:#A3A3A3}
+input[type="number"]{-moz-appearance:textfield;appearance:textfield}
+input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A1A1A' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:18px;background-position:right 14px center;padding-inline-end:42px}
+[dir="rtl"] select{background-position:left 14px center}
+input:focus,select:focus{outline:none;border-color:var(--black);box-shadow:0 0 0 4px rgba(255,194,68,.55)}
+.field.is-invalid input,.field.is-invalid select{border-color:var(--error);background:var(--error-soft)}
+.error{margin:6px 0 0;color:var(--error);font-size:.86rem;font-weight:600}
+.error:empty{display:none}
+.choices{display:grid;gap:10px}
+.choices--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.choices--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.choice--wide{grid-column:1/-1}
+.choice{position:relative;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.choice input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.choice__box{display:flex;align-items:center;justify-content:center;text-align:center;gap:8px;min-height:52px;padding:10px 12px;border:2px solid var(--line);border-radius:var(--radius-sm);background:var(--white);font-weight:700;color:var(--black);transition:border-color .15s,background .15s,transform .08s;user-select:none;-webkit-user-select:none}
+.choice__box--icon{flex-direction:column;min-height:88px;font-size:.92rem;line-height:1.2}
+.choice__box--icon svg{width:30px;height:30px;fill:none;stroke:var(--black);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.choice__box--check{justify-content:flex-start;text-align:start;font-size:.94rem}
+.choice__box--check::before{content:"";flex:none;width:20px;height:20px;border:2px solid #BDBDBD;border-radius:6px;background:var(--white) center/14px no-repeat}
+.choice:active .choice__box{transform:scale(.98)}
+.choice input:checked+.choice__box{border-color:var(--black);background:var(--yellow)}
+.choice input:checked+.choice__box--check::before{border-color:var(--black);background-color:var(--black);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFC244' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5 10 17.5 19 7'/%3E%3C/svg%3E")}
+.choice input:focus-visible+.choice__box{box-shadow:0 0 0 4px rgba(255,194,68,.65);border-color:var(--black)}
+.field.is-invalid .choice__box{border-color:var(--error);background:var(--error-soft)}
+.field.is-invalid input:focus,.field.is-invalid select:focus{border-color:var(--error);box-shadow:0 0 0 4px rgba(217,48,37,.25)}
+.consent.is-invalid .consent__label{outline:2px solid var(--error);outline-offset:4px;border-radius:var(--radius-sm)}
+#docNumber{text-transform:uppercase;letter-spacing:.04em}
+@media (hover:hover){.choice:hover .choice__box{border-color:#9E9E9E}.choice input:checked+.choice__box:hover{border-color:var(--black)}}
+.consent{margin-top:18px}
+.consent__label{display:flex;gap:12px;align-items:flex-start;font-size:.92rem;color:var(--ink);cursor:pointer;padding:6px 0}
+.consent__label input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--black)}
+.link{color:var(--black);font-weight:700;text-decoration:underline;text-decoration-color:var(--yellow-strong);text-decoration-thickness:2px;text-underline-offset:2px;padding:2px 0}
+.form-alert{margin:8px 0 14px;padding:12px 14px;border-radius:var(--radius-sm);background:var(--error-soft);color:#8A1C14;font-weight:600;font-size:.93rem;border-inline-start:4px solid var(--error)}
+.btn{appearance:none;-webkit-appearance:none;border:0;width:100%;min-height:56px;border-radius:999px;font:inherit;font-size:1.08rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:transform .08s,background .15s,opacity .15s;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.985)}
+.btn:focus-visible{outline:3px solid var(--black);outline-offset:3px}
+.btn--primary{background:var(--yellow);color:var(--black);margin-top:8px;box-shadow:0 6px 0 var(--black)}
+.btn--primary:active{box-shadow:0 3px 0 var(--black);transform:translateY(3px)}
+.btn--dark{background:var(--black);color:var(--white)}
+.btn[disabled]{opacity:.7;cursor:progress}
+.btn__spinner{display:none;width:20px;height:20px;border:3px solid rgba(26,26,26,.25);border-top-color:var(--black);border-radius:50%;animation:spin .8s linear infinite}
+.btn.is-loading .btn__spinner{display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.success{text-align:center;padding:34px 20px;outline:none;scroll-margin-top:80px}
+.success__icon{width:76px;height:76px;margin:0 auto 16px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;border:3px solid var(--black)}
+.success__icon svg{width:40px;height:40px;fill:none;stroke:var(--black);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.success__title{margin:0 0 10px;font-size:1.45rem;color:var(--black)}
+.success__text{margin:0 0 12px;color:var(--ink)}
+.success .btn{margin-top:12px}
+.hp{position:absolute!important;width:1px!important;height:1px!important;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.footer{background:var(--black);color:#CFCFCF;font-size:.85rem}
+.footer__inner{max-width:720px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-right)) calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) max(16px,env(safe-area-inset-left))}
+.footer__disclaimer{margin:0 0 14px}
+.footer__copy{margin:14px 0 0;color:#8F8F8F}
+.privacy{border:1px solid #3A3A3A;border-radius:var(--radius-sm);padding:0 14px;scroll-margin-top:80px}
+.privacy summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--yellow);min-height:44px}
+.privacy__body p{margin:0 0 10px}
+@media (min-width:600px){.hero{margin:20px 0;border-radius:24px;padding:36px 32px}.card{padding:30px 32px}.choices--2.choices{gap:12px}}
+@media (max-width:360px){.brand__name{font-size:.95rem}.lang-switch__btn{padding:8px 10px}.choices--3{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#applicationForm" data-i18n="skipLink">Ir al formulario</a>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <div class="brand">
+      <svg class="brand__icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="12" fill="#1A1A1A"/><circle cx="15" cy="33" r="6" fill="none" stroke="#FFC244" stroke-width="3"/><circle cx="35" cy="33" r="6" fill="none" stroke="#FFC244" stroke-width="3"/><path d="M15 33 22 18h7l6 15M22 18h-4" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand__name" data-i18n="brand">Repartidores Bilbao</span>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Idioma / اللغة">
+      <button type="button" class="lang-switch__btn" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" class="lang-switch__btn" data-lang="ar" aria-pressed="false">العربية</button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <section class="hero">
+    <span class="hero__badge" data-i18n="heroBadge">Bilbao · Bizkaia · España</span>
+    <h1 class="hero__title" data-i18n="heroTitle">Solicitud de colaboración – Repartidores</h1>
+    <p class="hero__lead" data-i18n="heroLead">Rellena este formulario si quieres colaborar como repartidor/a con plataformas de reparto como Glovo en Bilbao y alrededores. Revisaremos tu solicitud y te contactaremos por teléfono.</p>
+    <ul class="hero__features">
+      <li data-i18n="feat1">Horarios flexibles</li>
+      <li data-i18n="feat2">Bici, patinete o moto</li>
+      <li data-i18n="feat3">Respuesta por teléfono</li>
+    </ul>
+  </section>
+
+  <section class="card" id="formCard">
+    <h2 class="card__title" data-i18n="formTitle">Tus datos</h2>
+    <p class="card__note" data-i18n="formNote">Todos los campos marcados con * son obligatorios. Solo te llevará 2 minutos.</p>
+
+    <form id="applicationForm" novalidate>
+      <!-- Honeypot antispam: no rellenar -->
+      <div class="hp" aria-hidden="true">
+        <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+      </div>
+
+      <fieldset class="group">
+        <legend class="group__title" data-i18n="secPersonal">Datos personales</legend>
+        <div class="field" data-field="fullName">
+          <label for="fullName"><span data-i18n="lblFullName">Nombre y apellidos</span> <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="fullName" name="fullName" autocomplete="name" data-i18n-placeholder="phFullName" placeholder="Ej.: Nombre Apellido" aria-describedby="err-fullName" />
+          <p class="error" id="err-fullName" role="alert"></p>
+        </div>
+        <div class="field" data-field="age">
+          <label for="age"><span data-i18n="lblAge">Edad</span> <span class="req" aria-hidden="true">*</span></label>
+          <input type="number" id="age" name="age" inputmode="numeric" min="18" max="70" data-i18n-placeholder="phAge" placeholder="Ej.: 25" aria-describedby="hint-age err-age" />
+          <p class="hint" id="hint-age" data-i18n="hintAge">Debes tener al menos 18 años.</p>
+          <p class="error" id="err-age" role="alert"></p>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend class="group__title" data-i18n="secExperience">Experiencia</legend>
+        <div class="field" data-field="experience">
+          <p class="label" id="lbl-experience"><span data-i18n="lblExperience">¿Tienes experiencia trabajando con Glovo?</span> <span class="req" aria-hidden="true">*</span></p>
+          <div class="choices choices--2" role="radiogroup" aria-labelledby="lbl-experience">
+            <label class="choice"><input type="radio" name="experience" value="Sí" /><span class="choice__box" data-i18n="optYes">Sí</span></label>
+            <label class="choice"><input type="radio" name="experience" value="No" /><span class="choice__box" data-i18n="optNo">No</span></label>
+          </div>
+          <p class="error" id="err-experience" role="alert"></p>
+        </div>
+        <div class="field" data-field="experienceTime" id="experienceTimeField" hidden>
+          <label for="experienceTime"><span data-i18n="lblExperienceTime">¿Cuánto tiempo de experiencia tienes?</span> <span class="req" aria-hidden="true">*</span></label>
+          <select id="experienceTime" name="experienceTime" aria-describedby="err-experienceTime">
+            <option value="" data-i18n="optSelect">Selecciona una opción</option>
+            <option value="Menos de 3 meses" data-i18n="exp1">Menos de 3 meses</option>
+            <option value="3-6 meses" data-i18n="exp2">3 – 6 meses</option>
+            <option value="6-12 meses" data-i18n="exp3">6 – 12 meses</option>
+            <option value="1-2 años" data-i18n="exp4">1 – 2 años</option>
+            <option value="Más de 2 años" data-i18n="exp5">Más de 2 años</option>
+          </select>
+          <p class="error" id="err-experienceTime" role="alert"></p>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend class="group__title" data-i18n="secVehicle">Vehículo</legend>
+        <div class="field" data-field="vehicle">
+          <p class="label" id="lbl-vehicle"><span data-i18n="lblVehicle">Vehículo disponible</span> <span class="req" aria-hidden="true">*</span></p>
+          <div class="choices choices--2" role="radiogroup" aria-labelledby="lbl-vehicle">
+            <label class="choice"><input type="radio" name="vehicle" value="Patinete eléctrico" /><span class="choice__box choice__box--icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 18h7l3-11h3M9 18l2-6"/></svg>
+              <span data-i18n="veh1">Patinete eléctrico</span></span></label>
+            <label class="choice"><input type="radio" name="vehicle" value="Bicicleta normal" /><span class="choice__box choice__box--icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="17" r="4"/><circle cx="18" cy="17" r="4"/><path d="M6 17 10 8h5l3 9M10 8 8 5H6m9 3-2-4h3"/></svg>
+              <span data-i18n="veh2">Bicicleta normal</span></span></label>
+            <label class="choice"><input type="radio" name="vehicle" value="Bicicleta eléctrica" /><span class="choice__box choice__box--icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="17" r="4"/><circle cx="18" cy="17" r="4"/><path d="M6 17 10 8h5l3 9M13 5l-2 4h3l-2 4"/></svg>
+              <span data-i18n="veh3">Bicicleta eléctrica</span></span></label>
+            <label class="choice"><input type="radio" name="vehicle" value="Moto" /><span class="choice__box choice__box--icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="17" r="4"/><circle cx="19" cy="17" r="4"/><path d="M5 17h6l3-7h4l1 7M9 10h5M14 6h3l2 4"/></svg>
+              <span data-i18n="veh4">Moto</span></span></label>
+          </div>
+          <p class="error" id="err-vehicle" role="alert"></p>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend class="group__title" data-i18n="secContact">Contacto y residencia</legend>
+        <div class="field" data-field="phone">
+          <label for="phone"><span data-i18n="lblPhone">Número de teléfono completo (con prefijo internacional)</span> <span class="req" aria-hidden="true">*</span></label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" dir="ltr" data-i18n-placeholder="phPhone" placeholder="+34 600 000 000" aria-describedby="hint-phone err-phone" />
+          <p class="hint" id="hint-phone" data-i18n="hintPhone">Incluye el prefijo del país, por ejemplo +34 para España.</p>
+          <p class="error" id="err-phone" role="alert"></p>
+        </div>
+        <div class="field" data-field="residence">
+          <label for="residence"><span data-i18n="lblResidence">Lugar de residencia actual</span> <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="residence" name="residence" autocomplete="address-level2" data-i18n-placeholder="phResidence" placeholder="Ej.: Bilbao, Barakaldo, Getxo…" aria-describedby="err-residence" />
+          <p class="error" id="err-residence" role="alert"></p>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend class="group__title" data-i18n="secDocs">Documentación</legend>
+        <div class="field" data-field="docType">
+          <p class="label" id="lbl-docType"><span data-i18n="lblDocType">Tipo de documentación</span> <span class="req" aria-hidden="true">*</span></p>
+          <p class="hint" data-i18n="hintDoc">Después de elegir, escribe el número del documento.</p>
+          <div class="choices choices--3" role="radiogroup" aria-labelledby="lbl-docType">
+            <label class="choice"><input type="radio" name="docType" value="NIE" /><span class="choice__box" data-i18n="doc1">NIE</span></label>
+            <label class="choice"><input type="radio" name="docType" value="Pasaporte" /><span class="choice__box" data-i18n="doc2">Pasaporte</span></label>
+            <label class="choice"><input type="radio" name="docType" value="Otra" /><span class="choice__box" data-i18n="doc3">Otra</span></label>
+          </div>
+          <p class="error" id="err-docType" role="alert"></p>
+        </div>
+        <div class="field" data-field="docOther" id="docOtherField" hidden>
+          <label for="docOther"><span data-i18n="lblDocOther">Tipo de documento</span> <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="docOther" name="docOther" maxlength="60" data-i18n-placeholder="phDocOther" placeholder="Ej.: Permiso de residencia" aria-describedby="err-docOther" />
+          <p class="error" id="err-docOther" role="alert"></p>
+        </div>
+        <div class="field" data-field="docNumber" id="docNumberField" hidden>
+          <label for="docNumber"><span id="lblDocNumber">Número de NIE</span> <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="docNumber" name="docNumber" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="Ej.: X1234567L" aria-describedby="hint-docNumber err-docNumber" />
+          <p class="hint" id="hint-docNumber">Formato: X, Y o Z + 7 números + 1 letra. Sin espacios ni guiones.</p>
+          <p class="error" id="err-docNumber" role="alert"></p>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend class="group__title" data-i18n="secAvailability">Disponibilidad</legend>
+        <div class="field" data-field="availability">
+          <p class="label" id="lbl-availability"><span data-i18n="lblAvailability">Disponibilidad para trabajar</span> <span class="req" aria-hidden="true">*</span></p>
+          <p class="hint" data-i18n="hintAvailability">Puedes marcar varias opciones.</p>
+          <div class="choices choices--2" role="group" aria-labelledby="lbl-availability">
+            <label class="choice"><input type="checkbox" name="availability" value="Mañanas" /><span class="choice__box choice__box--check" data-i18n="av1">Mañanas</span></label>
+            <label class="choice"><input type="checkbox" name="availability" value="Mediodías" /><span class="choice__box choice__box--check" data-i18n="av2">Mediodías</span></label>
+            <label class="choice"><input type="checkbox" name="availability" value="Tardes" /><span class="choice__box choice__box--check" data-i18n="av3">Tardes</span></label>
+            <label class="choice"><input type="checkbox" name="availability" value="Noches" /><span class="choice__box choice__box--check" data-i18n="av4">Noches</span></label>
+            <label class="choice"><input type="checkbox" name="availability" value="Fines de semana" /><span class="choice__box choice__box--check" data-i18n="av5">Fines de semana</span></label>
+            <label class="choice"><input type="checkbox" name="availability" value="Media jornada" /><span class="choice__box choice__box--check" data-i18n="av6">Media jornada</span></label>
+            <label class="choice choice--wide"><input type="checkbox" name="availability" value="Tiempo completo" /><span class="choice__box choice__box--check" data-i18n="av7">Tiempo completo</span></label>
+          </div>
+          <p class="error" id="err-availability" role="alert"></p>
+        </div>
+      </fieldset>
+
+      <div class="field consent" data-field="consent">
+        <label class="consent__label">
+          <input type="checkbox" id="consent" name="consent" aria-describedby="err-consent" />
+          <span><span data-i18n="lblConsent">Acepto que mis datos, incluido el número de documento, se utilicen únicamente para gestionar esta solicitud, según la</span>
+          <a class="link" href="#privacy" data-i18n="lnkPrivacy">información de privacidad</a>. <span class="req" aria-hidden="true">*</span></span>
+        </label>
+        <p class="error" id="err-consent" role="alert"></p>
+      </div>
+
+      <div class="form-alert" id="formAlert" role="alert" hidden></div>
+
+      <button type="submit" class="btn btn--primary" id="submitBtn">
+        <span class="btn__spinner" aria-hidden="true"></span>
+        <span class="btn__label" data-i18n="btnSubmit">Enviar solicitud</span>
+      </button>
+    </form>
+  </section>
+
+  <section class="card success" id="successPanel" hidden tabindex="-1">
+    <div class="success__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></div>
+    <h2 class="success__title" data-i18n="successTitle">¡Solicitud enviada!</h2>
+    <p class="success__text" data-i18n="successText">Hemos recibido tu solicitud. La revisaremos y te contactaremos por teléfono si encaja con lo que buscamos. Gracias por tu interés.</p>
+    <button type="button" class="btn btn--dark" id="newBtn" data-i18n="btnBack">Volver al inicio</button>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <p class="footer__disclaimer" data-i18n="disclaimer">Este sitio web es independiente y no está afiliado, patrocinado ni gestionado por Glovo. «Glovo» es una marca de su respectivo titular y se menciona solo con fines informativos.</p>
+    <details class="privacy" id="privacy">
+      <summary data-i18n="privacyTitle">Información de privacidad</summary>
+      <div class="privacy__body">
+        <p data-i18n="privacy1">Finalidad y base legal: gestionar tu solicitud de colaboración y contactarte por teléfono, con tu consentimiento y a petición tuya antes de una posible colaboración.</p>
+        <p data-i18n="privacy2">Número de documento: lo pedimos solo para comprobar tu identidad y que puedes trabajar legalmente en España antes de una posible incorporación. Se guarda en una hoja privada de acceso restringido, no se muestra en la web ni en mensajes de error y no se comparte con terceros.</p>
+        <p data-i18n="privacy3">Conservación: si tu solicitud no sigue adelante, eliminamos todos tus datos, incluido el número de documento, en un plazo máximo de 6 meses. Si colaboras con nosotros, se conservan solo durante la colaboración y los plazos que exija la ley.</p>
+        <p data-i18n="privacy4">Tus derechos: puedes pedir el acceso, la rectificación, la supresión, la limitación u oposición al tratamiento, y retirar tu consentimiento, a través del administrador de este sitio. También puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).</p>
+      </div>
+    </details>
+    <p class="footer__copy">© <span id="year"></span> <span data-i18n="brand">Repartidores Bilbao</span></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var CONFIG = {
+    SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbzGbeBafO8u0SX-Cq_khLYUILY4bmDDw6CAbFxqPWx1o5YQ-rB26QR6XyctqDmrogk/exec',
+    MIN_FILL_SECONDS: 5,
+    COOLDOWN_MINUTES: 10,
+    REQUEST_TIMEOUT_MS: 20000
+  };
+
+  var VALID = {
+    experience: ['Sí', 'No'],
+    experienceTime: ['Menos de 3 meses', '3-6 meses', '6-12 meses', '1-2 años', 'Más de 2 años'],
+    vehicle: ['Patinete eléctrico', 'Bicicleta normal', 'Bicicleta eléctrica', 'Moto'],
+    docType: ['NIE', 'Pasaporte', 'Otra'],
+    availability: ['Mañanas', 'Mediodías', 'Tardes', 'Noches', 'Fines de semana', 'Media jornada', 'Tiempo completo']
+  };
+
+  var DOC_TEXTS = {
+    NIE: { label: 'lblDocNie', placeholder: 'phDocNie', hint: 'hintDocNie' },
+    Pasaporte: { label: 'lblDocPassport', placeholder: 'phDocPassport', hint: 'hintDocPassport' },
+    Otra: { label: 'lblDocNumberOther', placeholder: 'phDocNumberOther', hint: 'hintDocNumberOther' }
+  };
+
+  var I18N = {
+    es: {
+      pageTitle: 'Repartidores Bilbao – Solicitud de colaboración',
+      skipLink: 'Ir al formulario', brand: 'Repartidores Bilbao',
+      heroBadge: 'Bilbao · Bizkaia · España',
+      heroTitle: 'Solicitud de colaboración – Repartidores',
+      heroLead: 'Rellena este formulario si quieres colaborar como repartidor/a con plataformas de reparto como Glovo en Bilbao y alrededores. Revisaremos tu solicitud y te contactaremos por teléfono.',
+      feat1: 'Horarios flexibles', feat2: 'Bici, patinete o moto', feat3: 'Respuesta por teléfono',
+      formTitle: 'Tus datos', formNote: 'Todos los campos marcados con * son obligatorios. Solo te llevará 2 minutos.',
+      secPersonal: 'Datos personales', secExperience: 'Experiencia', secVehicle: 'Vehículo',
+      secContact: 'Contacto y residencia', secDocs: 'Documentación', secAvailability: 'Disponibilidad',
+      lblFullName: 'Nombre y apellidos', phFullName: 'Ej.: Nombre Apellido',
+      lblAge: 'Edad', phAge: 'Ej.: 25', hintAge: 'Debes tener al menos 18 años.',
+      lblExperience: '¿Tienes experiencia trabajando con Glovo?', optYes: 'Sí', optNo: 'No',
+      lblExperienceTime: '¿Cuánto tiempo de experiencia tienes?', optSelect: 'Selecciona una opción',
+      exp1: 'Menos de 3 meses', exp2: '3 – 6 meses', exp3: '6 – 12 meses', exp4: '1 – 2 años', exp5: 'Más de 2 años',
+      lblVehicle: 'Vehículo disponible',
+      veh1: 'Patinete eléctrico', veh2: 'Bicicleta normal', veh3: 'Bicicleta eléctrica', veh4: 'Moto',
+      lblPhone: 'Número de teléfono completo (con prefijo internacional)', phPhone: '+34 600 000 000',
+      hintPhone: 'Incluye el prefijo del país, por ejemplo +34 para España.',
+      lblResidence: 'Lugar de residencia actual', phResidence: 'Ej.: Bilbao, Barakaldo, Getxo…',
+      lblDocType: 'Tipo de documentación', doc1: 'NIE', doc2: 'Pasaporte', doc3: 'Otra',
+      hintDoc: 'Después de elegir, escribe el número del documento.',
+      lblDocOther: 'Tipo de documento', phDocOther: 'Ej.: Permiso de residencia',
+      lblDocNie: 'Número de NIE', phDocNie: 'Ej.: X1234567L',
+      hintDocNie: 'Formato: X, Y o Z + 7 números + 1 letra. Sin espacios ni guiones.',
+      lblDocPassport: 'Número de pasaporte', phDocPassport: 'Ej.: AB1234567',
+      hintDocPassport: 'Solo letras y números, de 6 a 20 caracteres.',
+      lblDocNumberOther: 'Número del documento', phDocNumberOther: 'Ej.: 12345678A',
+      hintDocNumberOther: 'Solo letras y números, de 4 a 30 caracteres.',
+      lblAvailability: 'Disponibilidad para trabajar', hintAvailability: 'Puedes marcar varias opciones.',
+      av1: 'Mañanas', av2: 'Mediodías', av3: 'Tardes', av4: 'Noches', av5: 'Fines de semana', av6: 'Media jornada', av7: 'Tiempo completo',
+      lblConsent: 'Acepto que mis datos, incluido el número de documento, se utilicen únicamente para gestionar esta solicitud, según la',
+      lnkPrivacy: 'información de privacidad',
+      btnSubmit: 'Enviar solicitud', btnSending: 'Enviando…', btnBack: 'Volver al inicio',
+      successTitle: '¡Solicitud enviada!',
+      successText: 'Hemos recibido tu solicitud. La revisaremos y te contactaremos por teléfono si encaja con lo que buscamos. Gracias por tu interés.',
+      disclaimer: 'Este sitio web es independiente y no está afiliado, patrocinado ni gestionado por Glovo. «Glovo» es una marca de su respectivo titular y se menciona solo con fines informativos.',
+      privacyTitle: 'Información de privacidad',
+      privacy1: 'Finalidad y base legal: gestionar tu solicitud de colaboración y contactarte por teléfono, con tu consentimiento y a petición tuya antes de una posible colaboración.',
+      privacy2: 'Número de documento: lo pedimos solo para comprobar tu identidad y que puedes trabajar legalmente en España antes de una posible incorporación. Se guarda en una hoja privada de acceso restringido, no se muestra en la web ni en mensajes de error y no se comparte con terceros.',
+      privacy3: 'Conservación: si tu solicitud no sigue adelante, eliminamos todos tus datos, incluido el número de documento, en un plazo máximo de 6 meses. Si colaboras con nosotros, se conservan solo durante la colaboración y los plazos que exija la ley.',
+      privacy4: 'Tus derechos: puedes pedir el acceso, la rectificación, la supresión, la limitación u oposición al tratamiento, y retirar tu consentimiento, a través del administrador de este sitio. También puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).',
+      errRequired: 'Este campo es obligatorio.',
+      errName: 'Escribe tu nombre y al menos un apellido (solo letras).',
+      errAge: 'Introduce una edad válida entre 18 y 70 años.',
+      errSelect: 'Selecciona una opción.',
+      errPhone: 'Introduce un número válido con prefijo internacional, p. ej. +34 600 000 000.',
+      errResidence: 'Indica tu localidad (entre 2 y 100 caracteres).',
+      errDocOther: 'Indica el tipo de documento (entre 2 y 60 caracteres, sin símbolos).',
+      errNie: 'El NIE no tiene un formato válido: X, Y o Z + 7 números + 1 letra.',
+      errNieLetter: 'La letra final del NIE no es correcta. Revisa el número.',
+      errPassport: 'El número de pasaporte debe tener de 6 a 20 letras y números, sin símbolos.',
+      errDocNumberOther: 'El número del documento debe tener de 4 a 30 letras y números, sin símbolos.',
+      errAvailability: 'Marca al menos una opción.',
+      errConsent: 'Debes aceptar la información de privacidad para enviar la solicitud.',
+      errSummary: 'Faltan datos o hay datos incorrectos. Revisa los campos marcados en rojo.',
+      errTooFast: 'Por favor, revisa tus datos unos segundos antes de enviar.',
+      errCooldown: 'Ya hemos recibido una solicitud desde este dispositivo. Espera unos minutos antes de enviar otra.',
+      errNetwork: 'No se pudo enviar la solicitud. Comprueba tu conexión e inténtalo de nuevo.',
+      errNotConfigured: 'El formulario todavía no está conectado. Contacta con el administrador del sitio.',
+      errDuplicate: 'Ya hemos recibido recientemente una solicitud con este número de teléfono.',
+      errRateLimited: 'Hay muchas solicitudes en este momento. Inténtalo de nuevo en unos minutos.'
+    },
+    ar: {
+      pageTitle: 'مندوبو التوصيل – بلباو | طلب تعاون',
+      skipLink: 'الانتقال إلى الاستمارة', brand: 'مندوبو التوصيل – بلباو',
+      heroBadge: 'بلباو · بيسكاي · إسبانيا',
+      heroTitle: 'طلب تعاون – مندوبو التوصيل',
+      heroLead: 'املأ هذه الاستمارة إذا كنت ترغب في العمل كمندوب توصيل مع منصات التوصيل مثل Glovo في بلباو وضواحيها. سنراجع طلبك ونتواصل معك عبر الهاتف.',
+      feat1: 'أوقات عمل مرنة', feat2: 'دراجة، سكوتر أو دراجة نارية', feat3: 'الرد عبر الهاتف',
+      formTitle: 'بياناتك', formNote: 'جميع الحقول المميزة بـ * إلزامية. لن يستغرق الأمر أكثر من دقيقتين.',
+      secPersonal: 'البيانات الشخصية', secExperience: 'الخبرة', secVehicle: 'وسيلة التنقل',
+      secContact: 'التواصل ومكان الإقامة', secDocs: 'الوثائق', secAvailability: 'التفرّغ',
+      lblFullName: 'الاسم الكامل (الاسم واللقب)', phFullName: 'مثال: الاسم اللقب',
+      lblAge: 'العمر', phAge: 'مثال: 25', hintAge: 'يجب ألا يقل عمرك عن 18 سنة.',
+      lblExperience: 'هل لديك خبرة في العمل مع Glovo؟', optYes: 'نعم', optNo: 'لا',
+      lblExperienceTime: 'كم مدة خبرتك؟', optSelect: 'اختر خياراً',
+      exp1: 'أقل من 3 أشهر', exp2: 'من 3 إلى 6 أشهر', exp3: 'من 6 إلى 12 شهراً', exp4: 'من سنة إلى سنتين', exp5: 'أكثر من سنتين',
+      lblVehicle: 'وسيلة التنقل المتوفرة',
+      veh1: 'سكوتر كهربائي', veh2: 'دراجة هوائية عادية', veh3: 'دراجة هوائية كهربائية', veh4: 'دراجة نارية',
+      lblPhone: 'رقم الهاتف كاملاً (مع رمز الدولة)', phPhone: '+34 600 000 000',
+      hintPhone: 'أضف رمز الدولة، مثلاً ‎+34‎ لإسبانيا.',
+      lblResidence: 'مكان الإقامة الحالي', phResidence: 'مثال: Bilbao، Barakaldo، Getxo…',
+      lblDocType: 'نوع الوثيقة', doc1: 'NIE', doc2: 'جواز سفر', doc3: 'أخرى',
+      hintDoc: 'بعد الاختيار، اكتب رقم الوثيقة.',
+      lblDocOther: 'نوع الوثيقة', phDocOther: 'مثال: تصريح إقامة',
+      lblDocNie: 'رقم NIE', phDocNie: 'مثال: X1234567L',
+      hintDocNie: 'الصيغة: X أو Y أو Z + سبعة أرقام + حرف واحد، بدون مسافات أو شرطات.',
+      lblDocPassport: 'رقم جواز السفر', phDocPassport: 'مثال: AB1234567',
+      hintDocPassport: 'أحرف وأرقام فقط، من 6 إلى 20 رمزاً.',
+      lblDocNumberOther: 'رقم الوثيقة', phDocNumberOther: 'مثال: 12345678A',
+      hintDocNumberOther: 'أحرف وأرقام فقط، من 4 إلى 30 رمزاً.',
+      lblAvailability: 'أوقات التفرّغ للعمل', hintAvailability: 'يمكنك اختيار أكثر من خيار.',
+      av1: 'الصباح', av2: 'الظهيرة', av3: 'بعد الظهر', av4: 'الليل', av5: 'عطلة نهاية الأسبوع', av6: 'دوام جزئي', av7: 'دوام كامل',
+      lblConsent: 'أوافق على استخدام بياناتي، بما فيها رقم الوثيقة، فقط لمعالجة هذا الطلب، وفقاً لـ',
+      lnkPrivacy: 'معلومات الخصوصية',
+      btnSubmit: 'إرسال الطلب', btnSending: 'جارٍ الإرسال…', btnBack: 'العودة إلى البداية',
+      successTitle: 'تم إرسال الطلب!',
+      successText: 'لقد استلمنا طلبك. سنراجعه ونتواصل معك عبر الهاتف إذا كان مناسباً لما نبحث عنه. شكراً لاهتمامك.',
+      disclaimer: 'هذا الموقع مستقل وغير تابع لشركة Glovo ولا ترعاه ولا تديره. «Glovo» علامة تجارية مملوكة لأصحابها، وذُكرت لأغراض إعلامية فقط.',
+      privacyTitle: 'معلومات الخصوصية',
+      privacy1: 'الغرض والأساس القانوني: معالجة طلب التعاون الخاص بك والتواصل معك هاتفياً، بناءً على موافقتك وبطلب منك قبل أي تعاون محتمل.',
+      privacy2: 'رقم الوثيقة: نطلبه فقط للتحقق من هويتك ومن أنك تستطيع العمل قانونياً في إسبانيا قبل أي انضمام محتمل. يُحفظ في جدول خاص مقيّد الوصول، ولا يُعرض في الموقع ولا في رسائل الخطأ، ولا يُشارك مع أي طرف آخر.',
+      privacy3: 'مدة الحفظ: إذا لم يُقبل طلبك، نحذف جميع بياناتك، بما فيها رقم الوثيقة، خلال 6 أشهر كحد أقصى. وإذا تعاونت معنا، تُحفظ فقط طوال مدة التعاون والمدة التي يفرضها القانون.',
+      privacy4: 'حقوقك: يمكنك طلب الاطلاع على بياناتك أو تصحيحها أو حذفها أو تقييد معالجتها أو الاعتراض عليها، وسحب موافقتك، عبر مسؤول هذا الموقع. ويمكنك أيضاً تقديم شكوى إلى الوكالة الإسبانية لحماية البيانات (www.aepd.es).',
+      errRequired: 'هذا الحقل إلزامي.',
+      errName: 'اكتب اسمك ولقباً واحداً على الأقل (حروف فقط).',
+      errAge: 'أدخل عمراً صحيحاً بين 18 و70 سنة.',
+      errSelect: 'اختر خياراً.',
+      errPhone: 'أدخل رقماً صحيحاً مع رمز الدولة، مثلاً ‎+34 600 000 000‎.',
+      errResidence: 'اكتب مدينتك أو بلدتك (بين 2 و100 حرف).',
+      errDocOther: 'اكتب نوع الوثيقة (بين 2 و60 حرفاً، بدون رموز).',
+      errNie: 'صيغة رقم NIE غير صحيحة: X أو Y أو Z + سبعة أرقام + حرف واحد.',
+      errNieLetter: 'الحرف الأخير في رقم NIE غير صحيح. راجع الرقم.',
+      errPassport: 'رقم جواز السفر يجب أن يتكون من 6 إلى 20 حرفاً ورقماً، بدون رموز.',
+      errDocNumberOther: 'رقم الوثيقة يجب أن يتكون من 4 إلى 30 حرفاً ورقماً، بدون رموز.',
+      errAvailability: 'اختر خياراً واحداً على الأقل.',
+      errConsent: 'يجب الموافقة على معلومات الخصوصية حتى تتمكن من إرسال الطلب.',
+      errSummary: 'هناك بيانات ناقصة أو غير صحيحة. راجع الحقول المحاطة باللون الأحمر.',
+      errTooFast: 'من فضلك راجع بياناتك لبضع ثوانٍ قبل الإرسال.',
+      errCooldown: 'لقد استلمنا طلباً من هذا الجهاز. انتظر بضع دقائق قبل إرسال طلب آخر.',
+      errNetwork: 'تعذّر إرسال الطلب. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.',
+      errNotConfigured: 'الاستمارة غير مربوطة بعد. تواصل مع مسؤول الموقع.',
+      errDuplicate: 'لقد استلمنا مؤخراً طلباً بنفس رقم الهاتف.',
+      errRateLimited: 'هناك طلبات كثيرة حالياً. حاول مجدداً بعد بضع دقائق.'
+    }
+  };
+
+  var form = document.getElementById('applicationForm');
+  var formCard = document.getElementById('formCard');
+  var successPanel = document.getElementById('successPanel');
+  var submitBtn = document.getElementById('submitBtn');
+  var submitLabel = submitBtn.querySelector('.btn__label');
+  var formAlert = document.getElementById('formAlert');
+  var expTimeField = document.getElementById('experienceTimeField');
+  var docOtherField = document.getElementById('docOtherField');
+  var docNumberField = document.getElementById('docNumberField');
+  var docNumberInput = document.getElementById('docNumber');
+  var docNumberLabel = document.getElementById('lblDocNumber');
+  var docNumberHint = document.getElementById('hint-docNumber');
+  var langButtons = document.querySelectorAll('.lang-switch__btn');
+
+  var currentLang = 'es';
+  var startedAt = Date.now();
+  var touched = {};
+  var sending = false;
+
+  function t(key) { return (I18N[currentLang] && I18N[currentLang][key]) || I18N.es[key] || key; }
+
+  function applyLanguage(lang) {
+    currentLang = I18N[lang] ? lang : 'es';
+    var root = document.documentElement;
+    root.lang = currentLang;
+    root.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+    document.title = t('pageTitle');
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      el.textContent = t(el.getAttribute('data-i18n'));
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+    });
+    langButtons.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-lang') === currentLang));
+    });
+    updateDocNumberTexts();
+    if (sending) submitLabel.textContent = t('btnSending');
+    Object.keys(touched).forEach(function (name) { if (touched[name]) validateField(name); });
+    if (!formAlert.hidden && formAlert.dataset.key) showAlert(formAlert.dataset.key);
+    try { localStorage.setItem('lang', currentLang); } catch (e) {}
+  }
+
+  function initialLanguage() {
+    try {
+      var fromUrl = new URLSearchParams(window.location.search).get('lang');
+      if (fromUrl && I18N[fromUrl]) return fromUrl;
+    } catch (e) {}
+    try {
+      var saved = localStorage.getItem('lang');
+      if (saved && I18N[saved]) return saved;
+    } catch (e) {}
+    return 'es';
+  }
+
+  langButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () { applyLanguage(btn.getAttribute('data-lang')); });
+  });
+
+  function clean(str) {
+    return String(str || '').replace(/[\u0000-\u001F\u007F<>]/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function normalizePhone(raw) {
+    var p = String(raw || '').replace(/[\s().\-\u00A0]/g, '');
+    if (p.indexOf('00') === 0) p = '+' + p.slice(2);
+    return p;
+  }
+  function normalizeDocNumber(raw) {
+    return String(raw || '').replace(/[\s\-\u00A0\u2010-\u2015]/g, '').toUpperCase();
+  }
+  function radioValue(name) {
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+  function getData() {
+    var docType = radioValue('docType');
+    return {
+      fullName: clean(form.fullName.value),
+      age: form.age.value.trim(),
+      experience: radioValue('experience'),
+      experienceTime: radioValue('experience') === 'Sí' ? form.experienceTime.value : '',
+      vehicle: radioValue('vehicle'),
+      phone: normalizePhone(form.phone.value),
+      residence: clean(form.residence.value),
+      docType: docType,
+      docOther: docType === 'Otra' ? clean(form.docOther.value) : '',
+      docNumber: docType ? normalizeDocNumber(docNumberInput.value) : '',
+      availability: Array.prototype.map.call(
+        form.querySelectorAll('input[name="availability"]:checked'),
+        function (el) { return el.value; }
+      ),
+      consent: form.consent.checked
+    };
+  }
+
+  var NAME_RE = /^[\p{L}\p{M}][\p{L}\p{M}' .\-]{1,79}$/u;
+  var PHONE_RE = /^\+[1-9]\d{7,14}$/;
+  var DOC_OTHER_RE = /^[\p{L}\p{M}0-9' .\-/]{2,60}$/u;
+  var NIE_RE = /^[XYZ]\d{7}[A-Z]$/;
+  var NIE_LETTERS = 'TRWAGMYFPDXBNJZSQVHLCKE';
+
+  function checkNie(nie) {
+    if (!NIE_RE.test(nie)) return 'format';
+    var number = parseInt('XYZ'.indexOf(nie.charAt(0)) + nie.slice(1, 8), 10);
+    return NIE_LETTERS.charAt(number % 23) === nie.charAt(8) ? '' : 'letter';
+  }
+
+  var rules = {
+    fullName: function (d) {
+      if (!d.fullName) return 'errRequired';
+      if (!NAME_RE.test(d.fullName) || d.fullName.indexOf(' ') === -1) return 'errName';
+      return '';
+    },
+    age: function (d) {
+      if (!d.age) return 'errRequired';
+      var n = Number(d.age);
+      if (!/^\d{1,3}$/.test(d.age) || n < 18 || n > 70) return 'errAge';
+      return '';
+    },
+    experience: function (d) { return VALID.experience.indexOf(d.experience) === -1 ? 'errSelect' : ''; },
+    experienceTime: function (d) {
+      if (d.experience !== 'Sí') return '';
+      return VALID.experienceTime.indexOf(d.experienceTime) === -1 ? 'errSelect' : '';
+    },
+    vehicle: function (d) { return VALID.vehicle.indexOf(d.vehicle) === -1 ? 'errSelect' : ''; },
+    phone: function (d) {
+      if (!d.phone) return 'errRequired';
+      return PHONE_RE.test(d.phone) ? '' : 'errPhone';
+    },
+    residence: function (d) {
+      if (!d.residence) return 'errRequired';
+      return d.residence.length < 2 || d.residence.length > 100 ? 'errResidence' : '';
+    },
+    docType: function (d) { return VALID.docType.indexOf(d.docType) === -1 ? 'errSelect' : ''; },
+    docOther: function (d) {
+      if (d.docType !== 'Otra') return '';
+      if (!d.docOther) return 'errRequired';
+      return DOC_OTHER_RE.test(d.docOther) && /\p{L}.*\p{L}/u.test(d.docOther) ? '' : 'errDocOther';
+    },
+    docNumber: function (d) {
+      if (!d.docType) return '';
+      if (!d.docNumber) return 'errRequired';
+      if (d.docType === 'NIE') {
+        var r = checkNie(d.docNumber);
+        return r === 'format' ? 'errNie' : r === 'letter' ? 'errNieLetter' : '';
+      }
+      if (d.docType === 'Pasaporte') {
+        return /^[A-Z0-9]{6,20}$/.test(d.docNumber) && /\d/.test(d.docNumber) ? '' : 'errPassport';
+      }
+      return /^[A-Z0-9]{4,30}$/.test(d.docNumber) && /\d/.test(d.docNumber) ? '' : 'errDocNumberOther';
+    },
+    availability: function (d) {
+      if (!d.availability.length) return 'errAvailability';
+      for (var i = 0; i < d.availability.length; i++) {
+        if (VALID.availability.indexOf(d.availability[i]) === -1) return 'errAvailability';
+      }
+      return '';
+    },
+    consent: function (d) { return d.consent ? '' : 'errConsent'; }
+  };
+
+  function setFieldError(name, key) {
+    var field = form.querySelector('[data-field="' + name + '"]');
+    var errEl = document.getElementById('err-' + name);
+    if (!field || !errEl) return;
+    field.classList.toggle('is-invalid', !!key);
+    errEl.textContent = key ? t(key) : '';
+    var control = field.querySelector('input[type="text"], input[type="tel"], input[type="number"], select, #consent');
+    var group = field.querySelector('[role="radiogroup"], [role="group"]');
+    var target = group || control;
+    if (target) target.setAttribute('aria-invalid', key ? 'true' : 'false');
+  }
+  function validateField(name) {
+    var key = rules[name](getData());
+    setFieldError(name, key);
+    return !key;
+  }
+  function validateAll() {
+    var data = getData();
+    var firstInvalid = null;
+    Object.keys(rules).forEach(function (name) {
+      var key = rules[name](data);
+      touched[name] = true;
+      setFieldError(name, key);
+      if (key && !firstInvalid) firstInvalid = name;
+    });
+    return firstInvalid;
+  }
+  function focusField(name) {
+    var field = form.querySelector('[data-field="' + name + '"]');
+    if (!field) return;
+    var control = field.querySelector('input:not([type="hidden"]), select');
+    field.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (control) setTimeout(function () { control.focus({ preventScroll: true }); }, 350);
+  }
+
+  function updateDocNumberTexts() {
+    var texts = DOC_TEXTS[radioValue('docType')] || DOC_TEXTS.Otra;
+    docNumberLabel.textContent = t(texts.label);
+    docNumberInput.setAttribute('placeholder', t(texts.placeholder));
+    docNumberHint.textContent = t(texts.hint);
+  }
+
+  function updateConditional() {
+    var hasExp = radioValue('experience') === 'Sí';
+    expTimeField.hidden = !hasExp;
+    if (!hasExp) { form.experienceTime.value = ''; setFieldError('experienceTime', ''); }
+    var docType = radioValue('docType');
+    var other = docType === 'Otra';
+    docOtherField.hidden = !other;
+    if (!other) { form.docOther.value = ''; setFieldError('docOther', ''); }
+    docNumberField.hidden = !docType;
+    if (!docType) { docNumberInput.value = ''; setFieldError('docNumber', ''); }
+    updateDocNumberTexts();
+  }
+
+  form.addEventListener('change', function (e) {
+    var name = e.target.name;
+    var type = e.target.type;
+    if (type === 'text' || type === 'tel' || type === 'number') return;
+    updateConditional();
+    if (rules[name]) { touched[name] = true; validateField(name); }
+    if (name === 'experience' && touched.experienceTime) validateField('experienceTime');
+    if (name === 'docType') {
+      if (touched.docNumber || docNumberInput.value) { touched.docNumber = !!docNumberInput.value; validateField('docNumber'); }
+      if (touched.docOther) validateField('docOther');
+    }
+  });
+
+  var pointerIsDown = false;
+  var pendingBlur = [];
+  function flushBlur() {
+    var names = pendingBlur; pendingBlur = [];
+    names.forEach(function (name) { touched[name] = true; validateField(name); });
+  }
+  document.addEventListener('pointerdown', function () { pointerIsDown = true; }, true);
+  document.addEventListener('pointerup', function () { pointerIsDown = false; setTimeout(flushBlur, 0); }, true);
+  document.addEventListener('pointercancel', function () { pointerIsDown = false; setTimeout(flushBlur, 0); }, true);
+
+  form.addEventListener('focusout', function (e) {
+    var name = e.target.name;
+    if (rules[name] && e.target.value && (e.target.type === 'text' || e.target.type === 'tel' || e.target.type === 'number')) {
+      if (pendingBlur.indexOf(name) === -1) pendingBlur.push(name);
+      if (!pointerIsDown) flushBlur();
+    }
+  });
+  form.addEventListener('input', function (e) {
+    var name = e.target.name;
+    if (!rules[name]) return;
+    if (touched[name]) { validateField(name); return; }
+    var field = form.querySelector('[data-field="' + name + '"]');
+    if (field && field.classList.contains('is-invalid')) validateField(name);
+  });
+  form.age.addEventListener('input', function () {
+    var v = form.age.value.replace(/\D/g, '').slice(0, 3);
+    if (v !== form.age.value) form.age.value = v;
+  });
+  form.phone.addEventListener('input', function () {
+    var v = form.phone.value.replace(/[^\d+\s()\-]/g, '');
+    if (v !== form.phone.value) form.phone.value = v;
+  });
+
+  function showAlert(key) {
+    formAlert.dataset.key = key;
+    formAlert.textContent = t(key);
+    formAlert.hidden = false;
+  }
+  function hideAlert() {
+    formAlert.hidden = true;
+    formAlert.textContent = '';
+    delete formAlert.dataset.key;
+  }
+  function showTopAlert(key) {
+    showAlert(key);
+    formAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function setSending(on) {
+    sending = on;
+    submitBtn.disabled = on;
+    submitBtn.classList.toggle('is-loading', on);
+    submitBtn.setAttribute('aria-busy', String(on));
+    submitLabel.textContent = t(on ? 'btnSending' : 'btnSubmit');
+  }
+  function cooldownActive() {
+    try {
+      var last = Number(localStorage.getItem('lastSubmitAt') || 0);
+      return last && Date.now() - last < CONFIG.COOLDOWN_MINUTES * 60 * 1000;
+    } catch (e) { return false; }
+  }
+  function isConfigured() {
+    return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(CONFIG.SCRIPT_URL);
+  }
+  function showSuccess() {
+    formCard.hidden = true;
+    successPanel.hidden = false;
+    successPanel.focus({ preventScroll: true });
+    successPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  var SERVER_FIELD_ERRORS = {
+    fullName: 'errName', age: 'errAge', experience: 'errSelect', experienceTime: 'errSelect',
+    vehicle: 'errSelect', phone: 'errPhone', residence: 'errResidence', docType: 'errSelect',
+    docOther: 'errDocOther', availability: 'errAvailability', consent: 'errConsent'
+  };
+  function serverFieldError(field) {
+    if (field === 'docNumber') {
+      var type = radioValue('docType');
+      return type === 'NIE' ? 'errNie' : type === 'Pasaporte' ? 'errPassport' : 'errDocNumberOther';
+    }
+    return SERVER_FIELD_ERRORS[field] || '';
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sending) return;
+    hideAlert();
+
+    var firstInvalid = validateAll();
+    if (firstInvalid) {
+      showAlert('errSummary');
+      focusField(firstInvalid);
+      return;
+    }
+
+    if (form.website.value) { showSuccess(); return; }
+
+    if ((Date.now() - startedAt) / 1000 < CONFIG.MIN_FILL_SECONDS) { showTopAlert('errTooFast'); return; }
+    if (cooldownActive()) { showTopAlert('errCooldown'); return; }
+    if (!isConfigured()) { showTopAlert('errNotConfigured'); return; }
+
+    var payload = getData();
+    payload.lang = currentLang;
+    payload.startedAt = startedAt;
+    payload.website = form.website.value;
+
+    setSending(true);
+
+    var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (controller) controller.abort(); }, CONFIG.REQUEST_TIMEOUT_MS);
+
+    fetch(CONFIG.SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      redirect: 'follow',
+      signal: controller ? controller.signal : undefined
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (out) {
+        payload = null;
+        if (out && out.ok) {
+          try { localStorage.setItem('lastSubmitAt', String(Date.now())); } catch (err) {}
+          form.reset();
+          touched = {};
+          updateConditional();
+          showSuccess();
+          return;
+        }
+        var code = out && out.error;
+        if (code === 'invalid' && out.field && serverFieldError(out.field)) {
+          setFieldError(out.field, serverFieldError(out.field));
+          touched[out.field] = true;
+          showAlert('errSummary');
+          focusField(out.field);
+        } else if (code === 'duplicate') showTopAlert('errDuplicate');
+        else if (code === 'rate_limited') showTopAlert('errRateLimited');
+        else if (code === 'too_fast') showTopAlert('errTooFast');
+        else if (code === 'invalid') showTopAlert('errSummary');
+        else showTopAlert('errNetwork');
+      })
+      .catch(function () { payload = null; showTopAlert('errNetwork'); })
+      .then(function () { clearTimeout(timer); setSending(false); });
+  });
+
+  document.getElementById('newBtn').addEventListener('click', function () {
+    successPanel.hidden = true;
+    formCard.hidden = false;
+    hideAlert();
+    startedAt = Date.now();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  document.querySelectorAll('a[href="#privacy"]').forEach(function (a) {
+    a.addEventListener('click', function () { document.getElementById('privacy').open = true; });
+  });
+
+  document.getElementById('year').textContent = String(new Date().getFullYear());
+  updateConditional();
+  applyLanguage(initialLanguage());
+})();
+</script>
+</body>
+</html>
